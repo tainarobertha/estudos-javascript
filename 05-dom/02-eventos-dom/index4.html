@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+    <form id="form">
+      <input type="email" name="email" id="email">
+      <button>Enviar</button>
+    </form>
+
+    <script>
+      const form = document.getElementById("form");
+      const email = document.getElementById("email");
+
+      form.addEventListener("submit", (event)=> {
+        event.preventDefault()
+        console.log("Formulário enviado com sucesso!");
+      });
+
+    </script>
+</body>
+</html>
