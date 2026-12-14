@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manipulação DOM</title>
+</head>
+<body>
+
+    <h1 id="title">Manipulação DOM</h1>
+
+    <button id="btnTexto">Clique aqui!</button>
+
+    <br><br>
+
+    <div id="caixa">
+      <button id="btnHTML">Adicionar conteúdo</button>
+      <button id="btnLimpar">Limpar conteúdo!</button>
+    </div>
+
+    <script>
+      const title = document.getElementById("title");
+      const btn = document.getElementById("btnTexto");
+
+      const caixa = document.getElementById("caixa");
+      const btnHTML = document.getElementById("btnHTML");
+      const btnLimpar = document.getElementById("btnLimpar");
+
+      // Alterar texto
+      btn.addEventListener("click", () => {
+        title.textContent = "Praticando manipulação DOM!";
+      });
+
+      // Adicionar HTML
+      btnHTML.addEventListener("click", () => {
+        caixa.innerHTML = `
+          <h2>Meu conteúdo</h2>
+          <p>Criado usando JavaScript!</p>
+        `;
+      });
+
+      // Limpar conteúdo
+      btnLimpar.addEventListener("click", () => {
+        caixa.innerHTML = "";
+        title.textContent = "Conteúdo removido!";
+      });
+
+    </script>
+
+</body>
+</html>
