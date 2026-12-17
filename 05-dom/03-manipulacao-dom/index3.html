@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de tarefas</title>
+  <style>
+    * {
+      margin:0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f1f1;
+      padding: 40px 20px;
+    }
+
+    #container {
+      max-width: 500px;
+      margin: auto;
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+    }
+
+    h1 {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .formulario {
+    display: flex;
+    gap: 10px;
+  }
+
+  input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+
+  button {
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+  }
+
+  ul {
+    list-style: none;
+    margin-top: 20px;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1f5f9;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+  }
+
+  .btnExcluir {
+    background-color: #dc2626;
+  }
+
+  .concluida {
+  text-decoration: line-through;
+  color: gray;
+  }
+  </style>
+</head>
+<body>
+  <main id="container">
+    <h1>Minhas Tarefas</h1>
+    
+    <div class="formulario">
+      <input type="text" id="inputTarefa" placeholder="Digite uma tarefa">
+
+      <button id="btnAdicionar">Adicionar</button>
+    </div>
+    <ul id="lista"></ul>
+
+  </main>
+
+  <script>
+    const inputTarefa = document.getElementById("inputTarefa");
+
+    const btnAdicionar = document.getElementById("btnAdicionar");
+
+    const lista = document.getElementById("lista");
+
+    btnAdicionar.addEventListener("click",()=> {
+      const texto = inputTarefa.value.trim();
+
+      if(texto === "") {
+        alert("Digite uma tarefa!");
+        return;
+      }
+      
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      span.textContent = texto;
+
+      const btnExcluir = document.createElement("button");
+      btnExcluir.textContent = "Excluir";
+      btnExcluir.classList.add("btnExcluir");
+
+      btnExcluir.addEventListener("click", () => {
+        li.remove();
+    });
+
+    li.appendChild(span);
+    li.appendChild(btnExcluir);
+
+    lista.appendChild(li);
+
+    inputTarefa.value = "";
+
+    span.addEventListener("click",()=> {
+      span.classList.toggle("concluida");
+    })
+    });
+
+  </script>
+</body>
+</html>
