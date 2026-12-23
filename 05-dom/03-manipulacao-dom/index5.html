@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praticando o DOM</title>
+</head>
+<body>
+  <h2>Praticando DOM</h2>
+  <input type="text" id="form" placeholder="Nome:">
+  <button id="enviar">Enviar</button>
+  <p id="resultado"></p>
+
+  <script>
+    const form = document.getElementById("form");
+    const btnEnviar = document.getElementById("enviar");
+    const resultado = document.getElementById("resultado");
+
+    btnEnviar.addEventListener("click", ()=> {
+      const texto = form.value.trim();
+
+      if(texto === "") {
+        alert("Digite seu nome!!");
+      }
+      });
+
+      btnEnviar.addEventListener("click", ()=> {
+        const nome = form.value.trim();
+        resultado.textContent = `Olá ${nome}`;
+
+        form.value = "";
+      });
+      
+
+
+      
+      
+  </script>
+</body>
+</html>

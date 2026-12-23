@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manipulação de conteúdo</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      button {
+        padding: 10px;
+        margin: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2 id="titulo">Olá, estudante!</h2>
+
+    <p id="descricao">Estou aprendendo JavaScript e DOM.</p>
+
+    <button id="btnTitulo">Alterar título</button>
+
+    <button id="btnDescricao">Alterar descrição</button>
+
+    <button id="btnRestaurar">Restaurar</button>
+
+    <script>
+      // Selecionando os elementos
+      const titulo = document.getElementById("titulo");
+      const descricao = document.getElementById("descricao");
+
+      const btnTitulo = document.getElementById("btnTitulo");
+      const btnDescricao = document.getElementById("btnDescricao");
+      const btnRestaurar = document.getElementById("btnRestaurar");
+
+      // Alterar título
+      btnTitulo.addEventListener("click", () => {
+        titulo.textContent = "Estou dominando JavaScript!";
+      });
+
+      // Alterar descrição
+      btnDescricao.addEventListener("click", () => {
+        descricao.textContent = "Aprendendo a manipular o conteúdo com DOM!";
+      });
+
+      // Restaurar textos originais
+      btnRestaurar.addEventListener("click", () => {
+        titulo.textContent = "Olá, estudante!";
+
+        descricao.textContent = "Estou aprendendo JavaScript e DOM.";
+      });
+    </script>
+  </body>
+</html>

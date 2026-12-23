@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verificador de Estado</title>
+
+    <style>
+      .ativo {
+        background-color: green;
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+      }
+
+      .desativado {
+        background-color: red;
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2 id="titulo" class="desativado">Meu painel</h2>
+
+    <p id="mensagem">O painel está desativado!</p>
+
+    <button id="btnAtivar">Ativar / Desativar</button>
+
+    <button id="btnVerificar">Verificar estado</button>
+
+    <script>
+      const titulo = document.getElementById("titulo");
+      const mensagem = document.getElementById("mensagem");
+
+      const btnAtivar = document.getElementById("btnAtivar");
+      const btnVerificar = document.getElementById("btnVerificar");
+
+      // Alternar estado do painel
+      btnAtivar.addEventListener("click", () => {
+        if (titulo.classList.contains("ativo")) {
+          titulo.classList.remove("ativo");
+          titulo.classList.add("desativado");
+        } else {
+          titulo.classList.remove("desativado");
+          titulo.classList.add("ativo");
+        }
+      });
+
+      // Verificar estado do painel
+      btnVerificar.addEventListener("click", () => {
+        if (titulo.classList.contains("ativo")) {
+          mensagem.textContent = "O painel está ativado!";
+        } else {
+          mensagem.textContent = "O painel está desativado!";
+        }
+      });
+    </script>
+  </body>
+</html>

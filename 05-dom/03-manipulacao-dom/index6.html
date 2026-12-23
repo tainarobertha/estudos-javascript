@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de compras</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+  body {
+  font-family: Arial, sans-serif;
+  background-color: #f1f3f5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  }
+
+  .container {
+  background-color: #ffffff;
+  width: 90%;
+  max-width: 450px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #2563eb;
+}
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  
+  background-color: #f8f9fa;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  color: #333;
+  border: 1px solid #e5e7eb;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-excluir {
+  background-color: #dc2626;
+}
+
+.btn-excluir:hover {
+  background-color: #b91c1c;
+}
+
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+  <h2>Lista de compras</h2>
+
+  <div class="input-area">
+    <input type="text" id="list" placeholder="Digite suas compras:">
+    <button id="btnAdd">Adicionar</button>
+  </div>
+
+  <ul id="ul"></ul>
+</div>
+
+  <script>
+    const inputList = document.getElementById("list");
+    const btnAdd = document.getElementById("btnAdd");
+    const ul = document.getElementById("ul");
+
+    btnAdd.addEventListener("click", ()=> {
+      const compras = inputList.value.trim();
+
+      if(compras === "") {
+        alert("É necessário preencher a lista!");
+        return
+      }
+    
+    const listaC = document.createElement("li");
+    listaC.textContent = compras;
+    ul.appendChild(listaC);
+
+    const btnExcluir = document.createElement("button");
+    btnExcluir.textContent = "Excluir";
+    btnExcluir.classList.add("btn-excluir");
+
+    listaC.appendChild(btnExcluir);
+
+    btnExcluir.addEventListener("click", ()=> {
+      listaC.remove();
+    })
+
+    inputList.value = "";
+
+    });
+    
+  </script>
+</body>
+</html>

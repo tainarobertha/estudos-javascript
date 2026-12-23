@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .destaque {
+      font-family: Arial, sans-serif;
+      font-weight: 100;
+      color: rgb(3, 3, 126);
+      font-size: 30px;
+    }
+
+    .fundo {
+      background-color: gold;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="titulo">Adicionado Classes</h2>
+  <p id="descricao">Aprendendo manipulação do DOM!</p>
+  <button id="btnAdicionar">Adicionar</button>
+
+  <script>
+    const titulo = document.getElementById("titulo");
+    const descricao = document.getElementById("descricao");
+    const btnAdicionar = document.getElementById("btnAdicionar");
+
+    btnAdicionar.addEventListener("click", ()=> {
+      titulo.classList.add('destaque');
+
+      descricao.classList.add('fundo');
+
+    });
+
+
+  </script>
+</body>
+</html>
